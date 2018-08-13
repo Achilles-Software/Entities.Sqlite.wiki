@@ -1,3 +1,6 @@
+The following code snippets are all taken from the [TodoApp Sample](https://github.com/achilles-software/entities.sqlite/todosample)
+
+
 # The DataContext
 Your application must first create a custom data context by declaring a class that is derived from DataContext.
 
@@ -59,4 +62,54 @@ Entities.Sqlite provides a fluent builder for configuring and building your enti
 
             base.OnModelBuilding( modelBuilder );
         }
+```
+# Data Repository
+Add your database CRUD methods to a repository service and your done ( well, with your data services! ).
+```
+    public class TodoItemDatabase
+    {
+        readonly TodoDataContext _dataContext;
+
+        public TodoItemDatabase( string dbPath )
+        {
+            var connectionString = "Data Source=" + dbPath;
+            var options = new DataContextOptionsBuilder().UseSqlite( connectionString ).Options;
+
+            _dataContext = new TodoDataContext( options );
+
+            _dataContext.Database.Creator.CreateIfNotExists();
+        }
+
+        public Task<List<TodoItem>> GetItemsAsync()
+        {
+            return _dataContext.TodoItems.ToListAsync();
+        }
+
+        public Task<List<TodoItem>> GetItemsNotDoneAsync()
+        {
+            return _dataContext.TodoItems.Where( i => i.Done == false ).ToListAsync();
+        }
+
+        public Task<TodoItem> GetItemAsync( int id )
+        {
+            return _dataContext.TodoItems.FirstAsync( p => p.Id == 1 );
+        }
+
+        public Task<int> SaveItemAsync( TodoItem item )
+        {
+            if ( item.Id != 0 )
+            {
+                return _dataContext.TodoItems.UpdateAsync( item );
+            }
+            else
+            {
+                return _dataContext.TodoItems.AddAsync( item );
+            }
+        }
+
+        public Task<int> DeleteItemAsync( TodoItem item )
+        {
+            return _dataContext.TodoItems.DeleteAsync( item );
+        }
+    }
 ```
