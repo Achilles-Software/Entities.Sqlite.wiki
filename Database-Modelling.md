@@ -31,3 +31,14 @@ entity.HasIndex( p => p.Name ).Name( "IX_TodoItem_Name" ).IsUnique();
 Entities.Sqlite supports 1-1 and 1-many relationships.
 
 ## 1-1 Relationships
+```
+entity.HasOne( p => p.Customer )
+    .WithForeignKey( p => p.CustomerId )
+    .Name( "CustomerFK" )
+    .IsRequired();
+```
+## 1-many Relationships
+```
+entity.HasMany( p => p.Orders )
+    .WithForeignKey<Order>( o => o.CustomerId );
+```
