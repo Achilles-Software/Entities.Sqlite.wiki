@@ -13,7 +13,6 @@ Your application must first create a custom data context by declaring a class th
     }
 
 ```
-
 # EntitySets
 Next, define and add your EntitySets to you DataContext.
 
@@ -36,4 +35,28 @@ Next, define and add your EntitySets to you DataContext.
             TodoItems = new EntitySet<TodoItem>( this );
         }
     }
+```
+# Model Building
+Entities.Sqlite provides a fluent builder for configuring and building your entity database model. Override the OnModelBuilding method in your data context to get started.
+
+```
+        /// <summary>
+        /// Override for configuring entity mapping.
+        /// </summary>
+        /// <param name="modelBuilder"></param>
+        protected override void OnModelBuilding( RelationalModelBuilder modelBuilder )
+        {
+            modelBuilder.Entity<TodoItem>( entity =>
+            {
+                entity.ToTable( "Todos" );
+
+                entity.Column( p => p.Id )
+                    .IsKey();
+
+                entity.HasIndex( p => p.Name ).Name( "IX_TodoItem_Name" ).IsUnique();
+
+            } );
+
+            base.OnModelBuilding( modelBuilder );
+        }
 ```
