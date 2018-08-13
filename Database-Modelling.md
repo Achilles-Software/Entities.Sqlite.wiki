@@ -1,4 +1,7 @@
-Database models are built using a fluent API for mapping POCO objects to database tables. Within your DataContext, override the OnModelBuilding() method.
+Database models are built using a fluent API for mapping POCO objects to database tables. Within your DataContext, override the OnModelBuilding() method. 
+
+# Conventions
+Entities.Sqlite provides conventions for table naming and setting a primary key.
 
 # Entity Mapping
 For each entity within your data context specify your mapping with the following code.
