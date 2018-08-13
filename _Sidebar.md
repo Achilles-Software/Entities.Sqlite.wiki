@@ -1,3 +1,3 @@
-[Home](home)
-[Getting Started](Getting Started)
-[Model Building](Model Building)
+* [Home](home)
+* [Getting Started](getting-started)
+* [Model Building](model-building)
