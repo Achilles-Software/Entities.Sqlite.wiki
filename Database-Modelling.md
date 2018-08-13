@@ -1,3 +1,33 @@
-Database models are built using a fluent API for mapping POCO objects to database tables.
+Database models are built using a fluent API for mapping POCO objects to database tables. Within your DataContext, override the OnModelBuilding() method.
 
-Within your DataContext, override the OnModelBuilding() method.  
+# Entity Mapping
+For each entity within your data context specify your mapping with the following code.
+```
+protected override void OnModelBuilding( RelationalModelBuilder modelBuilder )
+{
+    modelBuilder.Entity<TodoItem>( entity =>
+    {
+        // Additional entity mapping goes here
+    } );
+}
+```
+Use .ToTable( string tableName ) to set your table name.
+# Column Mapping
+To map an entity property or field to a database table column, you use the .Column method:
+```
+modelBuilder.Entity<TodoItem>( entity =>
+{
+    entity.ToTable( "Todos" );
+
+    entity.Column( p => p.Id )
+        .IsKey();
+}
+```
+# Index Mapping
+```
+entity.HasIndex( p => p.Name ).Name( "IX_TodoItem_Name" ).IsUnique();
+```
+# Relationship Mapping
+Entities.Sqlite supports 1-1 and 1-many relationships.
+
+## 1-1 Relationships
