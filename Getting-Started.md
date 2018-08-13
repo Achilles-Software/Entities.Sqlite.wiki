@@ -1,4 +1,4 @@
-The following code snippets are all taken from the [TodoApp Sample](https://github.com/achilles-software/entities.sqlite/todosample)
+The following code snippets are all taken from the [TodoApp Sample](https://github.com/Achilles-Software/Entities.Sqlite/tree/dev/TodoApp)
 
 
 # The DataContext
