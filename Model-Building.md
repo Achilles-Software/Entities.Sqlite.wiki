@@ -37,8 +37,7 @@ Entities.Sqlite supports 1-1 and 1-many relationships.
 ```
 entity.HasOne( p => p.Customer )
     .WithForeignKey( p => p.CustomerId )
-    .Name( "CustomerFK" )
-    .IsRequired();
+    .Name( "CustomerFK" );
 ```
 ## 1-many Relationships
 ```
