@@ -15,17 +15,6 @@ protected override void OnModelBuilding( RelationalModelBuilder modelBuilder )
 }
 ```
 Use .ToTable( string tableName ) to set your table name.
-# Column Mapping
-To map an entity property or field to a database table column, you use the .Column method:
-```
-modelBuilder.Entity<TodoItem>( entity =>
-{
-    entity.ToTable( "Todos" );
-
-    entity.Column( p => p.Id )
-        .IsKey();
-}
-```
 # Index Mapping
 ```
 entity.HasIndex( p => p.Name ).Name( "IX_TodoItem_Name" ).IsUnique();
