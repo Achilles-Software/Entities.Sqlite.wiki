@@ -7,5 +7,5 @@ entity.HasMany( p => p.Orders )
 ```
 In the above example:
 * The .HasMany() lambda expression specifies the entity relationship property.
-* The .WithForeignKey() lambda expression specifies the entity foreign key property.
+* The .WithForeignKey&lt;TFKEntity&gt;() lambda expression specifies the entity foreign key property.
 * The .References&lt;TRefEntity&gt;() lambda expression specifies the foreign key reference entity and (usually) primary key.
