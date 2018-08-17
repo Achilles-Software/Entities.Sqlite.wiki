@@ -27,8 +27,3 @@ Use .ToTable( string tableName ) to set your table name.
 # Relationship Mapping
 Entities.Sqlite supports 1-1 and 1-many relationships.
 
-## 1-many Relationships
-```
-entity.HasMany( p => p.Orders )
-    .WithForeignKey<Order>( o => o.CustomerId );
-```
