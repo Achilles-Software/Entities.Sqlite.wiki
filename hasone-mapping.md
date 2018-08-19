@@ -12,7 +12,7 @@ In the above example:
 * The .References<<TRefEntity>>() lambda expression specifies the foreign key reference entity and (usually) primary key.
 
 ## Entity Class
-In your entity class use EntityReference<TEntity> to declare you 1-1 relationship properties.
+In your entity class use ```EntityReference<TEntity>``` to declare your 1-1 relationship properties.
 ```
     public class Product
     {
