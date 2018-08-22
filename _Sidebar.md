@@ -2,6 +2,7 @@
 * [Features](features)
 * [Roadmap](roadmap)
 * [Getting Started](getting-started)
+* [Data Context](data-context)
 * [Entity Model Building](model-building)
    * [Column Mapping](column-mapping)
    * [Index Mapping](index-mapping)
