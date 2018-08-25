@@ -3,6 +3,7 @@
 * [Roadmap](roadmap)
 * [Getting Started](getting-started)
 * [Data Context](data-context)
+* [Database Creation](database-creation)
 * [Entity Model Building](model-building)
    * [Column Mapping](column-mapping)
    * [Index Mapping](index-mapping)
