@@ -10,7 +10,7 @@
    * [1-1 Relationship Mapping](hasone-mapping)
    * [1-Many Relationship Mapping](hasmany-mapping)
    * [Data Attributes](modelling-attributes)
- * [Queries](queries-overview)
+ * [Database Queries](queries-overview)
     * [Lazy Loading](queries-lazy-loading)
     * [Explicit Loading](queries-explicit-loading)
     * [Eager Loading](queries-eager-loading)
