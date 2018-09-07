@@ -8,7 +8,7 @@ When defining your entities use:
 
 ## Example Query
 The following example show how to lazy load the Suppliers relationship property using ``.Value``. 
-``
+```
 var query = from p in context.Products
             where p.Name == "Banana"
             select p;
@@ -17,10 +17,10 @@ var products = query.ToList<Product>();
 
 Assert.Equal( "Bananas-R-US", products[ 0 ].Supplier.Value.Name );
 
-``
+```
 ## Example Product Entity
 
-``
+```
     public class Product
     {
         public Product ()
