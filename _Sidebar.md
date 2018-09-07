@@ -14,3 +14,4 @@
     * [Lazy Loading](queries-lazy-loading)
     * [Explicit Loading](queries-explicit-loading)
     * [Eager Loading](queries-eager-loading)
+    * [DTO Projections](queries-select-projections)
